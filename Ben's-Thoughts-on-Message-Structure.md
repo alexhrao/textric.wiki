@@ -147,8 +147,8 @@ message = {
 }
 ```
 
+### Blank message for copy/paste
 ```
-BLANK MESSAGE
 message = {
     dst:
     src:
