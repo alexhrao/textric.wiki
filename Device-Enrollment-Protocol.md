@@ -23,7 +23,7 @@ At this point, `D` is completely unknown to `S`. `D` does know how to contact th
 This step proceeds as follows:
 
 1. `D` sends a `POST` request with a JSON payload conforming to the following:
-``` json
+``` ts
 {
   "userID": string;
   "deviceID": string;
@@ -34,7 +34,7 @@ This step proceeds as follows:
 * `deviceID`: The ID (see above) of the device `D`
 
 2. `S` responds with a JSON payload conforming to the following format:
-``` json
+``` ts
 {
   "salt": string;
   "hashAlgorithm": HashAlgorithm;
@@ -51,7 +51,7 @@ This step proceeds as follows:
 3. `D` calculates its hash as follows. Suppose plaintext password `p`, salt `s`, hashing algorithm `h`, device ID `d`, and nonce `n`. Then, the hash is calculated by: `hash <= h(h(s, p), d, n)`.
 
 4. `D` sends a `POST` request with the following payload:
-``` json
+``` ts
 {
   "userID": string;
   "deviceID": string;
@@ -87,9 +87,8 @@ Thus, the user object could look something similar to this:
       "hash": "aef3232...",
       "name": "My iPhone",
       "os": "iOS 14.5.1",
-      "type": "mobile",
-    },
-    { ... },
+      "type": "mobile"
+    }
   }
 }
 ```
