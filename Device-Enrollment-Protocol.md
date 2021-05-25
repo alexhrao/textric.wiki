@@ -16,7 +16,7 @@ Before this protocol can be initiated, the user must first have registered an ac
 * `S` knows the `U`'s ID (i.e., their handle)
 * `S` also knows `U`'s salted + hashed password. `S` does **NOT** have access to the original password.
 
-# Step 1: User Authentication
+# Device Enrollment
 
 At this point, `D` is completely unknown to `S`. `D` does know how to contact the server (i.e., the server URL). `D` also has access to `U`'s ID and plaintext password. Finally, `D` has an intrinsic property that can be used to uniquely identify it (but is not necessarily kept secret); in most cases, a MAC address would suffice.
 
