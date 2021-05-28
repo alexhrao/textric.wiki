@@ -14,3 +14,27 @@ Regardless, if an app isn't listening, we'll queue it on the server instead. How
 
 # Delivery
 In the meantime, the client app has a web socket connected to our server; we pump it down the web socket, and then read it from there and do what we do best!
+
+# WebSocket Protocol
+
+For now, Textric shall use the standardized WebSocket protocol for communication. After device enrollment, recall that devices (and the server!) now possesses a "fingerprint"; it's a fast pass the device can use to log in.
+
+## Device Introduction
+
+First, the device sets up a WebSocket connection to the server; by default, this is port 8080. Once connected, it sends the following payload:
+
+```json
+{
+  "deviceID": "string",
+  "fingerprint": "the_hash"
+}
+```
+
+> This step _must be done over TLS_.
+
+* `deviceID`: The Device Identifier (i.e., MAC address, etc.) used previously
+* `fingerprint`: The previously-generated fingerprint
+
+> If this is rejected, a single string - `Unknown Fingerprint` - is sent. Note that this is sent regardless of the actual reason (i.e., device does not exist, etc.). At this point, the device should instead attempt re-enrollment.
+
+Upon success, the server will respond with the following string - `Accepted`. At this point, new messages will be pumped down, and sent messages can be pumped up.
