@@ -26,6 +26,7 @@ First, the device sets up a WebSocket connection to the server; by default, this
 ```json
 {
   "deviceID": "string",
+  "userID": "string",
   "fingerprint": "the_hash"
 }
 ```
@@ -33,6 +34,7 @@ First, the device sets up a WebSocket connection to the server; by default, this
 > This step _must be done over TLS_.
 
 * `deviceID`: The Device Identifier (i.e., MAC address, etc.) used previously
+* `userID`: The User ID used previously... if the user changes their handle, all devices are revoked.
 * `fingerprint`: The previously-generated fingerprint
 
 > If this is rejected, a single string - `Unknown Fingerprint` - is sent. Note that this is sent regardless of the actual reason (i.e., device does not exist, etc.). At this point, the device should instead attempt re-enrollment.
