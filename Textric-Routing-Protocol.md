@@ -37,6 +37,6 @@ First, the device sets up a WebSocket connection to the server; by default, this
 * `userID`: The User ID used previously... if the user changes their handle, all devices are revoked.
 * `fingerprint`: The previously-generated fingerprint
 
-> If this is rejected, a single string - `Unknown Fingerprint` - is sent. Note that this is sent regardless of the actual reason (i.e., device does not exist, etc.). At this point, the device should instead attempt re-enrollment.
+> If this is rejected, an error message - a Message with type ERR - is sent. Note that this is sent regardless of the actual reason (i.e., device does not exist, etc.). At this point, the device should instead attempt re-enrollment.
 
-Upon success, the server will respond with the following string - `Accepted`. At this point, new messages will be pumped down, and sent messages can be pumped up.
+Upon success, the server will respond with an AACK message. At this point, new messages will be pumped down, and sent messages can be pumped up.
