@@ -20,6 +20,8 @@ Before this protocol can be initiated, the user must first have registered an ac
 
 At this point, `D` is completely unknown to `S`. `D` does know how to contact the server (i.e., the server URL). `D` also has access to `U`'s ID and plaintext password. Finally, `D` has an intrinsic property that can be used to uniquely identify it (but is not necessarily kept secret); in most cases, a MAC address would suffice.
 
+> In this document, any strings that are denoted as base-64 encoded are stored and used that way. For example, the salt is defined as base64-encoded; it is _always_ used in this representation; calculating the password hash is `h(s, p)` with the salt as a base-64 encoded string. When it is said to be 32-bytes or 16 bytes, this means the underlying data is that many bytes; the base-64 representation will likely be longer!
+
 This step proceeds as follows:
 
 1. `D` sends a `POST` request with a JSON payload conforming to the following:
@@ -42,7 +44,7 @@ This step proceeds as follows:
 }
 ```
 
-* `salt`: The salt used in the password hashing process, as a base64-encoded string.
+* `salt`: The 32-byte salt used in the password hashing process, as a base64-encoded string.
 * `hashAlgorithm`: The Hash Algorithm used to hash the password. This is an Enum; their values can be found at the end of this document.
 * `nonce`: A 16-byte, base64-encoded string that represents a NONCE.
 
