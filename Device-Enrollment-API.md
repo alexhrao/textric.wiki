@@ -24,7 +24,7 @@ At this point, `D` is completely unknown to `S`. `D` does know how to contact th
 
 This step proceeds as follows:
 
-1. `D` sends a `POST` request with a JSON payload conforming to the following:
+1. `D` sends a `POST` request to `/enroll` with a JSON payload conforming to the following:
 ``` ts
 {
   "userID": string;
@@ -52,7 +52,7 @@ This step proceeds as follows:
 
 3. `D` calculates its hash as follows. Suppose plaintext password `p`, salt `s`, hashing algorithm `h`, device ID `d`, and nonce `n`. Then, the hash is calculated by: `hash <= h(h(s, p), d, n)`.
 
-4. `D` sends a `POST` request with the following payload:
+4. `D` sends a `POST` request to `/enroll` with the following payload:
 ``` ts
 {
   "userID": string;
