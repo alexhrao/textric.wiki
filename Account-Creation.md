@@ -1,3 +1,24 @@
+This page presents the protocol for user account creation.
+
+# Requesting a Username
+
+In the first step, a `GET` request is sent to `/users?username`. The server will give back a previously-unused username which will be valid for exactly five minutes.
+
+# Making an Account
+
+An account consists solely of a username (handle) and password. Thus, the device should send the following as a JSON payload to `/users`:
+```json
+{
+  "handle": "string",
+  "password": "string",
+}
+```
+
+> Note that this password is sent in the clear; as such, this **must** happen over TLS.
+
+If successful, the server will respond with an HTTP `204 CREATED`; otherwise, it will respond with `403 FORBIDDEN`.
+
+
 This page details the process for account creation. I'm assuming that accounts will be generated exclusively on the server, although we could make a custom messaging protocol to do this natively from device. I just figured that, like a lot of stuff, the initial account generation will take place through a webform on the server and then someone would have to log into their client device after.
 
 ## Steps to Create an Account on the Textric Server
