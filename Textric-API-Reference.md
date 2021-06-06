@@ -23,5 +23,33 @@ This endpoint creates a new user. It accepts a JSON-formatted payload with the f
 }
 ```
 
-If the handle is not viable, an `HTTP 404` message is sent; otherwise, an account is created and an `HTTP 204` response is sent.
+If the handle is not viable, an `HTTP 404` message is sent; upon receiving this code, clients SHOULD discard the given handle. If successful, an account is created and an `HTTP 204` response is sent.
+
+## `PATCH /api/users`
+
+This endpoint updates a user's password. It accepts a JSON-formatted payload with the following shape:
+```json
+{
+  "handle": "string",
+  "oldPassword": "string",
+  "newPassword": "string"
+}
+```
+
+If accepted, an `HTTP 204` response is sent; otherwise, an `HTTP 404` response is sent.
+
+> Note that password resets also cause the server to forget all previous devices.
+
+## `PUT /api/users`
+
+This endpoint deletes a user. It accepts a JSON-formatted payload with the following shape:
+```json
+{
+  "handle": "string",
+  "hash": "string"
+}
+```
+
+Upon success, an `HTTP 204` response is sent; otherwise, an `HTTP 404` response is sent.
+
 
