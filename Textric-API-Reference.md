@@ -1,5 +1,7 @@
 This document defines the public-facing Textric API. Unless otherwise stated, it is assumed that all communication happens over TLS (i.e., HTTPS or WSS for websockets).
 
+> In all JSON-formatted payloads, a field ending in `?` is optional, and need not be provided. In JSON values, the pipe `|` indicates a union of types; for example, `"hello|world"` accepts either `"hello"` or `"world"`.
+
 # User Accounts
 
 The User Account RESTful API handles HTTP requests concerning account management; creation, maintenance, and deletion. Given the private nature of Textric, it should not be surprising that there is little information associated with a user account.
@@ -52,4 +54,47 @@ This endpoint deletes a user. It accepts a JSON-formatted payload with the follo
 
 Upon success, an `HTTP 204` response is sent; otherwise, an `HTTP 404` response is sent.
 
+# Devices
 
+This API endpoint is responsible for enrolling devices for a given user.
+
+> For more information on device enrollment, see the [[Device Enrollment API|Device-Enrollment-API]].
+
+## `POST api/devices`
+
+This endpoint initiates a request to enroll a device, and accepts a JSON-formatted payload with the following shape:
+```json
+{
+  "handle": "string",
+  "deviceID": "string"
+}
+```
+
+This will always send back the following payload:
+```json
+{
+  "nonce": "string",
+  "hashAlgorithm": "HashAlgorithm",
+  "salt": "string"
+}
+```
+
+> If a user account doesn't exist, a random, yet deterministic, salt will be sent. In this way, there is no way to determine if a user account actually exists from this alone
+
+## `PUT /api/devices`
+This endpoint completes a request to enroll a device, and accepts a JSON-formatted payload with the following shape:
+```json
+{
+  "handle": "string",
+  "deviceID": "string",
+  "hash": "string",
+  "info?":
+  {
+    "name?": "string",
+    "os?": "string",
+    "type?": "mobile|tablet|desktop|other"
+  }
+}
+```
+
+Upon failure, an `HTTP 401` response is sent; otherwise, an `HTTP 204` response is sent.
