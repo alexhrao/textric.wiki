@@ -71,9 +71,9 @@ This step proceeds as follows:
 * `info` is an optional field where the device can more fully describe itself; all fields are optional.
 * `hash` is the hash calculated in the previous step, encoded as a base64 string.
 
-Server `S` calculates this hash as well, using the nonce it previously sent to check that the hashes match. If they do **NOT** match, an HTTP `401 Unauthorized` is sent back, and the operation is aborted. Otherwise, an HTTP `204 No Content` status code is sent back.
+Server `S` calculates this hash as well, using the nonce it previously sent to check that the hashes match. If they do **NOT** match, an HTTP `401 Unauthorized` is sent back, and the operation is aborted. Otherwise, an HTTP `200` status code is sent back along with a new nonce, `n2`.
 
-5. At this point, the device and server now have a shared secret; namely, the following hash: `h(h(s, p), d, n)`. The server stores this as a unique "Device Fingerprint", along with the device ID and optionally provided device information, tied to the user; the device also stores this fingerprint locally.
+5. At this point, the device and server now have a shared secret; namely, the following hash: `h(h(s, p), d, n2)`. The server stores this as a unique "Device Fingerprint", along with the device ID and optionally provided device information, tied to the user; the device also stores this fingerprint locally.
 
 > Notice that the nonce is discarded; if the server or the device loses the shared secret, the enrollment process must be repeated fully.
 
