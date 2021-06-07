@@ -74,7 +74,6 @@ This will always send back the following payload:
 ```json
 {
   "nonce": "string",
-  "hashAlgorithm": "HashAlgorithm",
   "salt": "string"
 }
 ```
