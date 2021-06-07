@@ -24,15 +24,15 @@ At this point, `D` is completely unknown to `S`. `D` does know how to contact th
 
 This step proceeds as follows:
 
-1. `D` sends a `POST` request to `/enroll` with a JSON payload conforming to the following:
+1. `D` sends a `POST` request to `/api/devices` with a JSON payload conforming to the following:
 ``` ts
 {
-  "userID": string;
+  "handle": string;
   "deviceID": string;
 }
 ```
 
-* `userID`: The ID of user `U`
+* `handle`: The ID of user `U`
 * `deviceID`: The ID (see above) of the device `D`
 
 2. `S` responds with a JSON payload conforming to the following format:
@@ -52,12 +52,12 @@ This step proceeds as follows:
 
 3. `D` calculates its hash as follows. Suppose plaintext password `p`, salt `s`, hashing algorithm `h`, device ID `d`, and nonce `n`. Then, the hash is calculated by: `hash <= h(h(s, p), d, n)`.
 
-4. `D` sends a `POST` request to `/enroll` with the following payload:
+4. `D` sends a `PUT` request to `/api/devices` with the following payload:
 ``` ts
 {
-  "userID": string;
+  "handle": string;
   "deviceID": string;
-  "deviceInfo"?:
+  "info"?:
   {
     "name"?: string;
     "os"?: string;
@@ -67,8 +67,8 @@ This step proceeds as follows:
 }
 ```
 
-* `userID` and `deviceID` are the same as before
-* `deviceInfo` is an optional field where the device can more fully describe itself; all fields are optional.
+* `handle` and `deviceID` are the same as before
+* `info` is an optional field where the device can more fully describe itself; all fields are optional.
 * `hash` is the hash calculated in the previous step, encoded as a base64 string.
 
 Server `S` calculates this hash as well, using the nonce it previously sent to check that the hashes match. If they do **NOT** match, an HTTP `401 Unauthorized` is sent back, and the operation is aborted. Otherwise, an HTTP `204 No Content` status code is sent back.
@@ -81,7 +81,7 @@ Thus, the user object could look something similar to this:
 
 ```json
 {
-  "userID": "JDoe",
+  "handle": "JDoe",
   "devices":
   {
     "device1ID":
@@ -95,4 +95,4 @@ Thus, the user object could look something similar to this:
 }
 ```
 
-For all future communications, the device can use this fingerprint as a "fast pass" to skip this process, providing the fingerprint, device ID, and user ID.
+For all future communications, the device can use this fingerprint as a "fast pass" to skip this process, providing the fingerprint, device ID, and handle.
