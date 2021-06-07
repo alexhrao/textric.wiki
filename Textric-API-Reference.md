@@ -97,4 +97,4 @@ This endpoint completes a request to enroll a device, and accepts a JSON-formatt
 }
 ```
 
-Upon failure, an `HTTP 401` response is sent; otherwise, an `HTTP 204` response is sent.
+Upon failure, an `HTTP 401` response is sent; otherwise, an `HTTP 200` response is sent, along with a new base-64 encoded nonce.
